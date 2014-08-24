@@ -1,3 +1,29 @@
+# Pre-requisites
+
+This task can only be completed if the following pre-requisites are available/installed on the user's computer:
+
+1. R version 3.1.0 or greater
+* [R 3.1.1 for Windows](http://cran.rstudio.com/bin/windows/base/R-3.1.1-win.exe)
+* [R 3.1.1 for Linux](http://cran.rstudio.com/bin/linux/)
+* [R 3.1.1 for Mac OS X - 10.6, 10.7 and 10.8](http://cran.rstudio.com/bin/macosx/R-3.1.1-snowleopard.pkg)
+* [R 3.1.1 for Mac OS X - 10.9](http://cran.rstudio.com/bin/macosx/R-3.1.1-mavericks.pkg)
+2. RStudio Desktop 0.98.1028 or greater
+* [RStudio Desktop 0.98.1028 for Windows](http://download1.rstudio.org/RStudio-0.98.1028.exe)
+* [RStudio Desktop 0.98.1028 for Debian 6+/Ubuntu 10.04+ 32-bit](http://download1.rstudio.org/rstudio-0.98.1028-i386.deb)
+* [RStudio Desktop 0.98.1028 for Debian 6+/Ubuntu 10.04+ 64-bit](http://download1.rstudio.org/rstudio-0.98.1028-amd64.deb)
+* [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 32-bit](http://download1.rstudio.org/rstudio-0.98.1028-i686.rpm)
+* [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 64-bit](http://download1.rstudio.org/rstudio-0.98.1028-x86_64.rpm)
+* [RStudio 0.98.1028 - Mac OS X 10.6+ 64-bit](http://download1.rstudio.org/RStudio-0.98.1028.dmg)
+3. Bioconductor packages: `DESeq2` and `genefilter`
+* To install the packages, open RStudio and run the following commands:
+```
+source('http://www.bioconductor.org/biocLite.R')
+biocLite(c('DESeq2', 'genefilter'))
+```
+4. File with sample data
+
+# teste
+
 For this task, we assume that the samples have been aligned (using, for example, Tophat) and that the user counted the features using tools like `HTSeq` or `Rsubread::featureCounts`. On this example, we will use an example dataset stored in the `exampleRNASeq.txt` file.
 
 To load this file into R, the user can run the following command:
