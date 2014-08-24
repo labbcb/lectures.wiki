@@ -12,14 +12,6 @@ library(DESeq2)
 library(genefilter)
 ```
 
-Let's observe what happens to the distribution of variances:
-```
-## Get the variances
-vars <- log(rowVars(actual))
-plot(density(vars), xlab='log-variance', ylab='density', main='Distribution of the log-variances')
-## NSF
-i <- vars < 5
-```
 Create the table that contains phenotypic information.
 ```
 ## Phenotype information
@@ -36,20 +28,18 @@ dds <- DESeq(rawData)
 resultsNames(dds)
 ```
 
-The MA-plot is shown below.
-```
-## MAplot
-plotMA(dds, 'group_pilo_vs_control')
-```
-
 And, now, genes that are candidate for differential expression.
 ```
 ## Genes candidatos a DE
 res <- results(dds, contrast=c('group', 'treated', 'control'))
 res <- res[order(res$padj),]
-## Seletiona apenas aqueles com FDR < 0.05
-res <- subset(res, padj < 0.05)
-head(res)
+as.data.frame(subset(res, padj < 0.05))
+```
+
+The MA-plot is shown below.
+```
+## MAplot
+plotMA(res)
 ```
 
 Some extra visualizations
