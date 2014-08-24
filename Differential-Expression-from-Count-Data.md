@@ -45,13 +45,10 @@ plotMA(dds, 'group_pilo_vs_control')
 And, now, genes that are candidate for differential expression.
 ```
 ## Genes candidatos a DE
-res <- results(dds, 'group_pilo_vs_control')
-## Converte para um formato mais amigavel
-res <- as.data.frame(res)
-## Selectiona apenas aqueles com FDR < 0.05
-res <- subset(res, padj < 0.05)
-## Ordenar por p-valor
+res <- results(dds, contrast=c('group', 'treated', 'control'))
 res <- res[order(res$padj),]
+## Seletiona apenas aqueles com FDR < 0.05
+res <- subset(res, padj < 0.05)
 head(res)
 ```
 
