@@ -16,14 +16,14 @@ Let's observe what happens to the distribution of variances:
 ```
 ## Get the variances
 vars <- log(rowVars(actual))
-plot(density(vars), xlab='log-variance', ylab='density')
+plot(density(vars), xlab='log-variance', ylab='density', main='Distribution of the log-variances')
 ## NSF
 i <- vars < 5
 ```
 Create the table that contains phenotypic information.
 ```
 ## Phenotype information
-pd <- data.frame(group=rep(c('control', 'pilo'), each=3),
+pd <- data.frame(group=rep(c('control', 'treated'), each=3),
                  lane=rep(c('lane1', 'lane2', 'lane3'), 2))
 pd
 ```
