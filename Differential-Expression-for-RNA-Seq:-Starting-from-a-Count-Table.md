@@ -3,10 +3,10 @@
 This task can only be completed if the following pre-requisites are available/installed on the user's computer:
 
 1. R version 3.1.0 or greater
-* [R 3.1.1 for Windows](http://cran.rstudio.com/bin/windows/base/R-3.1.1-win.exe)
-* [R 3.1.1 for Linux](http://cran.rstudio.com/bin/linux/)
-* [R 3.1.1 for Mac OS X - 10.6, 10.7 and 10.8](http://cran.rstudio.com/bin/macosx/R-3.1.1-snowleopard.pkg)
-* [R 3.1.1 for Mac OS X - 10.9](http://cran.rstudio.com/bin/macosx/R-3.1.1-mavericks.pkg)
+   * [R 3.1.1 for Windows](http://cran.rstudio.com/bin/windows/base/R-3.1.1-win.exe)
+   * [R 3.1.1 for Linux](http://cran.rstudio.com/bin/linux/)
+   * [R 3.1.1 for Mac OS X - 10.6, 10.7 and 10.8](http://cran.rstudio.com/bin/macosx/R-3.1.1-snowleopard.pkg)
+   * [R 3.1.1 for Mac OS X - 10.9](http://cran.rstudio.com/bin/macosx/R-3.1.1-mavericks.pkg)
 2. RStudio Desktop 0.98.1028 or greater
 * [RStudio Desktop 0.98.1028 for Windows](http://download1.rstudio.org/RStudio-0.98.1028.exe)
 * [RStudio Desktop 0.98.1028 for Debian 6+/Ubuntu 10.04+ 32-bit](http://download1.rstudio.org/rstudio-0.98.1028-i386.deb)
