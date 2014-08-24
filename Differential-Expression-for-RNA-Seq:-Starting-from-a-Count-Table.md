@@ -47,4 +47,5 @@ Some extra visualizations
 rld <- rlogTransformation(dds, blind=TRUE)
 plotPCA(rld, intgroup='group')
 plotPCA(rld, intgroup='lane')
+plotPCA(rld, intgroup=c('group', 'lane'))
 ```
