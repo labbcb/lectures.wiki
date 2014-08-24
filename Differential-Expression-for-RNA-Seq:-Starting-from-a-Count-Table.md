@@ -16,10 +16,10 @@ This task can only be completed if the following pre-requisites are available/in
    * [RStudio 0.98.1028 - Mac OS X 10.6+ 64-bit](http://download1.rstudio.org/RStudio-0.98.1028.dmg)
 3. Bioconductor packages: `DESeq2` and `genefilter`
    * To install the packages, open RStudio and run the following commands:
-```
-source('http://www.bioconductor.org/biocLite.R')
-biocLite(c('DESeq2', 'genefilter'))
-```
+   ```
+   source('http://www.bioconductor.org/biocLite.R')
+   biocLite(c('DESeq2', 'genefilter'))
+   ```
 4. File with sample data
 
 # teste
