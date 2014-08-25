@@ -20,25 +20,27 @@ This task can only be completed if the following pre-requisites are available/in
    source('http://www.bioconductor.org/biocLite.R')
    biocLite(c('DESeq2', 'genefilter', 'gplots', 'RColorBrewer'))
    ```
-4. File with sample data
+4. File with sample data:
+   * [exampleRNASeq.txt](https://dl.dropboxusercontent.com/u/83643/exampleRNASeq.txt)
 
-# teste
+# Load Dataset
 
 For this task, we assume that the samples have been aligned (using, for example, Tophat) and that the user counted the features using tools like `HTSeq` or `Rsubread::featureCounts`. On this example, we will use an example dataset stored in the `exampleRNASeq.txt` file.
 
-To load this file into R, the user can run the following command:
+To load this file into R, the user can run the command below. The `read.table` command provides an interface to read tabular text files. The argument `sep` defines what is the separator character as a tabulation sign (`\t`). The `header` argument tells `R` that the file has column names and that such names should not be used as data.
 ```
 actual <- read.table('exampleRNASeq.txt', sep='\t', header=TRUE)
+head(actual)
 ```
 
-We will use the DESeq2 and genefilter.
+# Preparing the Data for `DESeq2`
+
+The `DESeq2` package implements tools for one to process RNA-Seq data. To load a package in R, we use the `library` command. Several messages may appear and they describe the set of dependencies that are required by `DESeq2`.
 ```
-## Loading packages
 library(DESeq2)
-library(genefilter)
 ```
 
-Create the table that contains phenotypic information.
+Prior to handling the count table, we need to define a table containing the relevant phenotypic information that will be used during data modelling. Below, we use the command `data.frame` to create such table. Each column can contain data from different types (e.g., numbers on one column and text on another). Here, we define two columns: _group_ and _lane_. The available samples are divided in two groups (`control` and `treated`). The lane information is an important feature that allows for better variance control.
 ```
 ## Phenotype information
 pd <- data.frame(group=rep(c('control', 'treated'), each=3),
@@ -46,49 +48,63 @@ pd <- data.frame(group=rep(c('control', 'treated'), each=3),
 pd
 ```
 
-We use the `DESeqDataSetFromMatrix` to load both our data and phenotypic information into a DESeq2-compatible object.
+Note that the phenotypic table can also be created using spreadsheet software (like Excel, Numbers, Calc). For simplicity, the user should save the contents of the file as a tab-delimited file. If this is done, then the `read.table` command can be used to read the resulting file, as it was done earlier to read the count table.
+
+We use the `DESeqDataSetFromMatrix` command to load both our data and phenotypic information into a DESeq2-compatible object. With this command, we use a formula to define the variables that should be incorporated into the model for differential expression. On the expression below, we specify that both `group` and `lane` (that are stored in the `pd` object) should be accounted when modelling the gene counts stored on the `actual` object.
 ```
-## Create object that will be used by DESeq
 rawData <- DESeqDataSetFromMatrix(actual, pd, ~ group + lane)
+```
+
+The `rawData` object defined above is compatible with `DESeq2` and contains all the information relevant to the analysis: the counts (`actual`), the phenotypic data (`pd`) and the variables to be accounted for (`~ group + lane`). Below, we use the `DESeq` command to fit the negative binomial model to each of the genes. The workflow implemented in DESeq includes:
+* Size-factor estimation
+* Dispersion estimation
+* Mean-dispersion association
+* Final dispersion estimation
+* Model fitting and testing
+```
 dds <- DESeq(rawData)
 resultsNames(dds)
 ```
 
-And, now, genes that are candidate for differential expression.
+Below, we use the `results` command to extract the results associated to the comparisons of interest. Below, with the `contrast` argument, we specify that we are interested in comparing the `treated` samples to the `control` ones and that the variable `group` is the one that contains such information. We sort the resulting table using the adjusted p-values (`padj`) and this will allow the easier identification of genes that are candidates for differential expression.
 ```
-## Genes candidatos a DE
 res <- results(dds, contrast=c('group', 'treated', 'control'))
 res <- res[order(res$padj),]
+res
 ```
 
-Who are the genes that have adjusted p-values below 0.10?
+The object `res` contains a number of information about each of the genes and the statistics associated to the experiment. Below, we define a threshold (arbitrary) to select candidates for differential expression. Specifically, we select genes whose adjusted p-value are below the 0.10 threshold. The `subset` command scans the `res` object for genes with p-values smaller then 0.10. The `rownames` command extract the names of the genes that were just selected.
 ```
 top10 <- subset(res, padj < 0.10)
 rns10 <- rownames(top10)
 rns10
 ```
 
-The MA-plot is shown below.
+A strategy for data visualization is the MA-plot. On the Y-axis, it shows the log-ratio (fold-change in the log-scale) comparing the `treated` group to the `control` one. On the X-axis, it presents the average expression (across groups). In red, it shows the genes that were selected for having adjusted p-values under 0.10.
 ```
-## MAplot
-plotMA(res)
+plotMA(res, alpha=0.10, main='Treated vs. Control')
 ```
 
-Transformation
+Other visualization strategies can be seriously affected by differences in gene-specific variance. The `DESeq2` package implements the regularized-log transformation that will equalize the data for visualization (only visualization). The argument `blind` specifies that the algorithm should not use the phenotypic information for variance stabilization.
 ```
 rld <- rlogTransformation(dds, blind=TRUE)
 ```
 
-PCA
+Below, we use Principal Component Analysis (PCA) to visualize the equalized (via regularized-log transformation) data. This strategy is helpful on identifying biases and undetected grouping patterns on the data. The `intergroup` argument can be used to define how the data points are colored.
 ```
 plotPCA(rld, intgroup='group')
 plotPCA(rld, intgroup='lane')
 plotPCA(rld, intgroup=c('group', 'lane'))
 ```
 
-Heatmaps
+We use the `RColorBrewer` package to define a set of 100 colors to create a gradient from red to blue (`RdBu`) that will be used to present the expression values of the genes identified above as candidates for differential expression.
 ```
 library(RColorBrewer)
-hmcol <- rev(colorRampPalette(brewer.pal(9, "RdBu"))(500))
-heatmap(assay(rld, normalized=TRUE)[rns10,], col=hmcol, scale='none', Rowv=FALSE, Colv=FALSE)
+hmcol <- rev(colorRampPalette(brewer.pal(9, "RdBu"))(100))
+```
+
+Using the variance-stabilized data, we extract the normalized counts for visualization. These counts refer only to the genes whose adjusted p-values did not exceed 0.10. Using the `heatmap` command, we generate a heatmap with the normalized counts of these genes. Because they are normalized data, we do not need to scale the observations (`scale='none'`). The `Rowv` and `Colv` arguments are used so the rows and columns are not re-ordered.
+```
+mat10 <- assay(rld, normalized=TRUE)[rns10,]
+heatmap(mat10, col=hmcol, scale='none', Rowv=FALSE, Colv=FALSE)
 ```
