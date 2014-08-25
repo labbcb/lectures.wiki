@@ -54,6 +54,8 @@ We use the `DESeqDataSetFromMatrix` command to load both our data and phenotypic
 rawData <- DESeqDataSetFromMatrix(actual, pd, ~ group + lane)
 ```
 
+# Modelling Data with `DESeq2`
+
 The `rawData` object defined above is compatible with `DESeq2` and contains all the information relevant to the analysis: the counts (`actual`), the phenotypic data (`pd`) and the variables to be accounted for (`~ group + lane`). Below, we use the `DESeq` command to fit the negative binomial model to each of the genes. The workflow implemented in DESeq includes:
 * Size-factor estimation
 * Dispersion estimation
@@ -78,6 +80,8 @@ top10 <- subset(res, padj < 0.10)
 rns10 <- rownames(top10)
 rns10
 ```
+
+# Data Visualization
 
 A strategy for data visualization is the MA-plot. On the Y-axis, it shows the log-ratio (fold-change in the log-scale) comparing the `treated` group to the `control` one. On the X-axis, it presents the average expression (across groups). In red, it shows the genes that were selected for having adjusted p-values under 0.10.
 ```
