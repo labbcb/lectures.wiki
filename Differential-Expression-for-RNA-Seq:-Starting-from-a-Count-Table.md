@@ -14,11 +14,11 @@ This task can only be completed if the following pre-requisites are available/in
    * [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 32-bit](http://download1.rstudio.org/rstudio-0.98.1028-i686.rpm)
    * [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 64-bit](http://download1.rstudio.org/rstudio-0.98.1028-x86_64.rpm)
    * [RStudio 0.98.1028 - Mac OS X 10.6+ 64-bit](http://download1.rstudio.org/RStudio-0.98.1028.dmg)
-3. Bioconductor packages (`DESeq2` and `genefilter`) and R/CRAN packages (`gplots` and `RColorBrewer`)
+3. Bioconductor packages (`DESeq2` and `genefilter`) and an R/CRAN package (`RColorBrewer`)
    * To install the packages, open RStudio and run the following commands:
    ```
    source('http://www.bioconductor.org/biocLite.R')
-   biocLite(c('DESeq2', 'genefilter', 'gplots', 'RColorBrewer'))
+   biocLite(c('DESeq2', 'genefilter', 'RColorBrewer'))
    ```
 4. File with sample data:
    * [exampleRNASeq.txt](https://dl.dropboxusercontent.com/u/83643/exampleRNASeq.txt)
