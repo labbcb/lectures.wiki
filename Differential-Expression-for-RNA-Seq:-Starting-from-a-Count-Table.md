@@ -108,3 +108,14 @@ Using the variance-stabilized data, we extract the normalized counts for visuali
 mat10 <- assay(rld, normalized=TRUE)[rns10,]
 heatmap(mat10, col=hmcol, scale='none', Rowv=FALSE, Colv=FALSE)
 ```
+
+# Creating a Report
+
+In this section, we the the `ReportingTools` package to simplify the creation of an HTML report.
+```
+library(ReportingTools)
+myreport <- HTMLReport(shortName='DESeq2_Analysis', title='Sample Analysis', reportDirectory='exampleReport')
+publish(res, myreport, DataSet=dds, factor=colData(dds)$group, pvalueCutoff=0.10, reportDir='exampleReport')
+finish(myreport)
+```
+
