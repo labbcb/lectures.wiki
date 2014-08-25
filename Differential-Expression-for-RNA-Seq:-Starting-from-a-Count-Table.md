@@ -14,11 +14,11 @@ This task can only be completed if the following pre-requisites are available/in
    * [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 32-bit](http://download1.rstudio.org/rstudio-0.98.1028-i686.rpm)
    * [RStudio 0.98.1028 - Fedora 13+/openSUSE 11.4+ 64-bit](http://download1.rstudio.org/rstudio-0.98.1028-x86_64.rpm)
    * [RStudio 0.98.1028 - Mac OS X 10.6+ 64-bit](http://download1.rstudio.org/RStudio-0.98.1028.dmg)
-3. Bioconductor packages: `DESeq2` and `genefilter`
+3. Bioconductor packages (`DESeq2` and `genefilter`) and R/CRAN packages (`gplots` and `RColorBrewer`)
    * To install the packages, open RStudio and run the following commands:
    ```
    source('http://www.bioconductor.org/biocLite.R')
-   biocLite(c('DESeq2', 'genefilter'))
+   biocLite(c('DESeq2', 'genefilter', 'gplots', 'RColorBrewer'))
    ```
 4. File with sample data
 
@@ -59,7 +59,13 @@ And, now, genes that are candidate for differential expression.
 ## Genes candidatos a DE
 res <- results(dds, contrast=c('group', 'treated', 'control'))
 res <- res[order(res$padj),]
-as.data.frame(subset(res, padj < 0.05))
+```
+
+Who are the genes that have adjusted p-values below 0.10?
+```
+top10 <- subset(res, padj < 0.10)
+rns10 <- rownames(top10)
+rns10
 ```
 
 The MA-plot is shown below.
@@ -68,10 +74,21 @@ The MA-plot is shown below.
 plotMA(res)
 ```
 
-Some extra visualizations
+Transformation
 ```
 rld <- rlogTransformation(dds, blind=TRUE)
+```
+
+PCA
+```
 plotPCA(rld, intgroup='group')
 plotPCA(rld, intgroup='lane')
 plotPCA(rld, intgroup=c('group', 'lane'))
+```
+
+Heatmaps
+```
+library(RColorBrewer)
+hmcol <- rev(colorRampPalette(brewer.pal(9, "RdBu"))(500))
+heatmap(assay(rld, normalized=TRUE)[rns10,], col=hmcol, scale='none', Rowv=FALSE, Colv=FALSE)
 ```
