@@ -42,7 +42,6 @@ library(DESeq2)
 
 Prior to handling the count table, we need to define a table containing the relevant phenotypic information that will be used during data modelling. Below, we use the command `data.frame` to create such table. Each column can contain data from different types (e.g., numbers on one column and text on another). Here, we define two columns: _group_ and _lane_. The available samples are divided in two groups (`control` and `treated`). The lane information is an important feature that allows for better variance control.
 ```
-## Phenotype information
 pd <- data.frame(group=rep(c('control', 'treated'), each=3),
                  lane=rep(c('lane1', 'lane2', 'lane3'), 2))
 pd
