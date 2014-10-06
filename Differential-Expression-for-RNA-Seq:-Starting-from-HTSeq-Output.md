@@ -197,7 +197,8 @@ In this section, we the the `ReportingTools` package to simplify the creation of
 ```
 library(ReportingTools)
 myreport <- HTMLReport(shortName='DESeq2_Analysis', title='Sample Analysis', reportDirectory='exampleReport')
-publish(res, myreport, DataSet=dds, factor=colData(dds)$group, pvalueCutoff=0.10, reportDir='exampleReport')
-finish(myreport)
+publish(res, myreport, DataSet=dds, factor=colData(dds)$Sex, pvalueCutoff=0.10, reportDir='exampleReport')
+url <- finish(myreport)
+browseURL(url)
 ```
 
