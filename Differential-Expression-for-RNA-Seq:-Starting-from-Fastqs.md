@@ -20,8 +20,6 @@ This task can only be completed if the following pre-requisites are available/in
    source('http://www.bioconductor.org/biocLite.R')
    biocLite(c('ShortRead', 'Rqc', 'Rsubread', 'DESeq2', 'genefilter', 'RColorBrewer'))
    ```
-4. Download the file with sample data:
-   * [exampleRNASeq.txt](https://dl.dropboxusercontent.com/u/83643/exampleRNASeq.txt)
 
 # Identify Samples
 
